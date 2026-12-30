@@ -1,5 +1,5 @@
 
-const API_URL = window.location.origin;
+const API_URL = "http://127.0.0.1:8000";
 
 let recognition = null;
 let isListening = false;

@@ -130,7 +130,11 @@ def generate_query_embedding(question):
 
     print("\nGenerating question embedding...")
 
-    embedding = model([question])
+    embedding = model.encode(
+        [question],
+        convert_to_numpy=True,
+        normalize_embeddings=True
+    )
 
     embedding = np.asarray(
         embedding,
