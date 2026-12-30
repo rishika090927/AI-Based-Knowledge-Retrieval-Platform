@@ -1,0 +1,12 @@
+
+fastapi
+uvicorn[standard]
+python-multipart
+numpy
+pandas
+chromadb==1.5.9
+tokenizers>=0.20,<1
+pypdf
+python-docx
+python-dotenv
+groq
