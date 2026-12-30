@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import numpy as np
 
-from sentence_transformers import SentenceTransformer
+from chromadb.utils.embedding_functions.onnx_mini_lm_l6_v2 import ONNXMiniLM_L6_V2
 
 
 # ==========================================
@@ -34,7 +34,7 @@ def load_embedding_model():
 
         print("\nLoading Sentence Transformer model...")
 
-        _model = SentenceTransformer(MODEL_NAME)
+        _model = ONNXMiniLM_L6_V2()
 
         print("Embedding model loaded successfully!")
 
@@ -69,12 +69,7 @@ def generate_embeddings(chunks):
 
     print("\nGenerating embeddings...")
 
-    embeddings = model.encode(
-        texts,
-        convert_to_numpy=True,
-        normalize_embeddings=True,
-        show_progress_bar=True
-    )
+    embeddings = model(texts)
 
     embeddings = np.asarray(
         embeddings,

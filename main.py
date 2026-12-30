@@ -11,6 +11,7 @@ import numpy as np
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from typing import Optional
 
@@ -919,11 +920,18 @@ def create_clarification_response(
 # ==========================================
 
 @app.get("/")
-async def home():
+def home():
+    return FileResponse(BASE_DIR / "index.html")
 
-    return {
-        "message": "AI Knowledge Retrieval Platform API is running!"
-    }
+
+@app.get("/style.css")
+def style():
+    return FileResponse(BASE_DIR / "style.css")
+
+
+@app.get("/script.js")
+def script():
+    return FileResponse(BASE_DIR / "script.js")
 
 
 # ==========================================
